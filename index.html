@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الإسعافات الأولية — رتّب الخطوات</title>
+<style>
+  :root{
+    --bg:#f3faf6; --card:#fff; --ink:#0f172a; --muted:#64748b;
+    --accent:#0f766e; --accent-soft:#ccfbf1; --ok:#15803d; --ok-bg:#dcfce7;
+    --bad:#b91c1c; --bad-bg:#fee2e2; --line:#e2e8f0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Dubai",Arial,sans-serif;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+  header{background:linear-gradient(135deg,#134e4a,#0f766e);color:#fff;padding:24px 0 28px}
+  header .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+    font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  header h1{margin:0 0 6px;font-size:1.5rem}
+  header p{margin:0;color:#99f6e4;font-size:.95rem}
+  main{padding:20px 0 60px}
+  .case{
+    background:#fff;border:1px solid var(--line);border-right:6px solid var(--accent);
+    border-radius:14px;padding:16px 18px;margin-bottom:18px;font-size:1rem;
+  }
+  .case b{color:var(--accent)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  @media (max-width:820px){.cols{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+    box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  .box h2{margin:0 0 12px;font-size:1rem;color:#0f172a;display:flex;justify-content:space-between;align-items:center}
+  .box h2 span{font-size:.82rem;color:var(--muted);font-weight:400}
+  .pool{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+  .step-btn{
+    width:100%;text-align:right;font:inherit;background:#f8fafc;border:1.5px solid #cbd5e1;
+    border-radius:12px;padding:11px 14px;cursor:pointer;transition:.15s;
+  }
+  .step-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+  .step-btn:disabled{opacity:.38;cursor:default}
+  .step-btn:focus-visible,.slot:focus-visible{outline:3px solid #14b8a6;outline-offset:2px}
+  .order{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:9px}
+  .order li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}
+  .order li::before{
+    content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent-soft);
+    color:var(--accent);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;
+    margin-top:6px;
+  }
+  .slot{
+    flex:1;text-align:right;font:inherit;background:#fff;border:1.5px dashed #cbd5e1;border-radius:12px;
+    padding:10px 14px;cursor:pointer;min-height:44px;color:var(--ink);
+  }
+  .slot.empty{color:#94a3b8;border-style:dashed;cursor:default;font-size:.92rem}
+  .slot:hover:not(.empty){border-color:var(--bad);color:var(--bad)}
+  .slot.right{border:1.5px solid var(--ok);background:var(--ok-bg);cursor:default}
+  .slot.wrong{border:1.5px solid var(--bad);background:var(--bad-bg);cursor:default}
+  .slot .why{display:block;font-size:.82rem;color:#475569;margin-top:4px}
+  .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+  .primary{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:11px 22px;
+    font:inherit;font-weight:700;cursor:pointer}
+  .primary:hover{background:#115e59}
+  .primary:disabled{opacity:.45;cursor:default}
+  .ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent);border-radius:12px;
+    padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+  .ghost:hover{background:var(--accent-soft)}
+  .result{margin-top:14px;border-radius:12px;padding:14px;display:none;font-size:.95rem}
+  .result.show{display:block}
+  .result.good{background:var(--ok-bg);color:#14532d}
+  .result.mid{background:#fef9c3;color:#713f12}
+  .result.bad{background:var(--bad-bg);color:#7f1d1d}
+  .result strong{display:block;margin-bottom:4px}
+  .hint{font-size:.86rem;color:var(--muted);margin-top:10px}
+  footer{text-align:center;color:#94a3b8;font-size:.82rem;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">تمرين ترتيب · ٥ دقائق</span>
+    <h1>الإسعافات الأولية: رتّب الخطوات</h1>
+    <p>الخطوات تحت مبعترة. اضغط عليها بالترتيب الصح من أول خطوة لآخر خطوة، وبعدين شوف النتيجة.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="case">
+    <b>الموقف:</b> زميلك في المكتب وقع على الأرض، جرح في إيده بينزف، وبيقولك إنه دايخ. إنت أول واحد وصله.
+  </div>
+
+  <div class="cols">
+    <section class="box">
+      <h2>الخطوات المتاحة <span id="poolCount"></span></h2>
+      <ul class="pool" id="pool"></ul>
+      <p class="hint">اضغط على الخطوة عشان تضيفها لترتيبك. تقدر تشيلها من قائمة ترتيبك بالضغط عليها تاني.</p>
+    </section>
+
+    <section class="box">
+      <h2>ترتيبك <span id="orderCount">0 / 7</span></h2>
+      <ol class="order" id="order"></ol>
+      <div class="actions">
+        <button class="primary" id="check" type="button" disabled>تحقق من الترتيب</button>
+        <button class="ghost" id="reset" type="button">إعادة</button>
+      </div>
+      <div class="result" id="result"></div>
+    </section>
+  </div>
+</main>
+
+<footer>موديول تدريبي من إعداد فاطمة عبد الفتاح · يعمل بدون إنترنت</footer>
+
+<script>
+(function(){
+  var STEPS = [
+    {id:"safe",   text:"اتأكد إن المكان آمن قبل ما تقرب",                 why:"لو فيه خطر عليك (كهرباء، حريق، زحمة)، مش هتقدر تساعد حد وهتبقى مصاب تاني."},
+    {id:"check",  text:"نادي على الشخص واسأله لو سامعك، وشوف بيتنفس ولا لأ", why:"الوعي والتنفس أول حاجة بنقرّرها، لأنها اللي تحدد لو محتاج إنعاش."},
+    {id:"call",   text:"اتصل بالإسعاف أو خلّي حد يتصل فورًا",              why:"الإسعاف بياخد وقت، وكل دقيقة بتفرق. خلي حد تاني يتصل وإنت تكمّل."},
+    {id:"glove",  text:"البس قفاز أو استخدم كيس نضيف لو متاح",             why:"حماية من الدم ضرورية للطرفين، ولو مفيش قفاز خلي المصاب هو اللي يضغط على جرحه."},
+    {id:"press",  text:"اضغط على الجرح بضمادة أو قماش نضيف ضغط ثابت",       why:"الضغط المباشر هو اللي بيوقف النزف. متشيلش الضمادة لو اتشبعت دم، حط واحدة فوقها."},
+    {id:"raise",  text:"ارفع الإيد فوق مستوى القلب لو مش مكسورة",           why:"الرفع بيقلل تدفق الدم للجرح. بس لو فيه شك في كسر، متحركهاش."},
+    {id:"watch",  text:"راقب المصاب وطمنه لحد ما الإسعاف يوصل",             why:"المراقبة بتكشف تدهور الحالة، والكلام الهادي بيقلل الخوف والتوتر."}
+  ];
+
+  var order = [];
+  var locked = false;
+  var poolEl = document.getElementById("pool");
+  var orderEl = document.getElementById("order");
+  var checkBtn = document.getElementById("check");
+  var resetBtn = document.getElementById("reset");
+  var resultEl = document.getElementById("result");
+  var poolCount = document.getElementById("poolCount");
+  var orderCount = document.getElementById("orderCount");
+
+  function shuffle(a){
+    var arr = a.slice();
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  var pool = [];
+
+  function render(){
+    poolEl.innerHTML = "";
+    pool.forEach(function(s){
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "step-btn";
+      b.textContent = s.text;
+      b.disabled = order.indexOf(s.id) > -1 || locked;
+      b.addEventListener("click", function(){ add(s.id); });
+      li.appendChild(b);
+      poolEl.appendChild(li);
+    });
+    poolCount.textContent = pool.length - order.length + " متبقية";
+
+    orderEl.innerHTML = "";
+    for (var i = 0; i < STEPS.length; i++){
+      var id = order[i];
+      var li2 = document.createElement("li");
+      var b2 = document.createElement("button");
+      b2.type = "button";
+      if (!id){
+        b2.className = "slot empty";
+        b2.textContent = "الخطوة " + (i + 1) + " — فاضية";
+        b2.disabled = true;
+      } else {
+        var st = STEPS.filter(function(x){ return x.id === id; })[0];
+        b2.className = "slot";
+        b2.textContent = st.text;
+        if (!locked){
+          b2.title = "اضغط عشان تشيلها";
+          (function(idx){ b2.addEventListener("click", function(){ removeAt(idx); }); })(i);
+        }
+      }
+      li2.appendChild(b2);
+      orderEl.appendChild(li2);
+    }
+    orderCount.textContent = order.length + " / " + STEPS.length;
+    checkBtn.disabled = order.length !== STEPS.length || locked;
+  }
+
+  function add(id){
+    if (locked || order.indexOf(id) > -1 || order.length >= STEPS.length) return;
+    order.push(id);
+    render();
+  }
+  function removeAt(i){
+    if (locked) return;
+    order.splice(i, 1);
+    render();
+  }
+
+  function check(){
+    locked = true;
+    var correct = 0;
+    orderEl.innerHTML = "";
+    for (var i = 0; i < STEPS.length; i++){
+      var got = order[i];
+      var right = STEPS[i].id;
+      var st = STEPS.filter(function(x){ return x.id === got; })[0];
+      var li = document.createElement("li");
+      var div = document.createElement("div");
+      var ok = got === right;
+      if (ok) correct++;
+      div.className = "slot " + (ok ? "right" : "wrong");
+      div.textContent = (ok ? "✔ " : "✘ ") + st.text;
+      var why = document.createElement("span");
+      why.className = "why";
+      why.textContent = ok ? st.why : "الصح هنا: " + STEPS[i].text + " — " + STEPS[i].why;
+      div.appendChild(why);
+      li.appendChild(div);
+      orderEl.appendChild(li);
+    }
+    resultEl.className = "result show " + (correct === STEPS.length ? "good" : (correct >= 4 ? "mid" : "bad"));
+    var verdict = correct === STEPS.length
+      ? "الترتيب كامل صح. كده إنت جاهز تتصرف."
+      : (correct >= 4 ? "الترتيب قريب جدًا. راجع الخطوات اللي فوقهم علامة حمراء." : "الترتيب محتاج مراجعة. اقرأ سبب كل خطوة، وجرّب تاني.");
+    resultEl.innerHTML = "<strong>جبت " + correct + " من " + STEPS.length + "</strong>" + verdict;
+    checkBtn.disabled = true;
+    resetBtn.textContent = "جرّب تاني";
+    render();
+  }
+
+  function reset(){
+    locked = false;
+    order = [];
+    pool = shuffle(STEPS);
+    resultEl.className = "result";
+    resultEl.innerHTML = "";
+    resetBtn.textContent = "إعادة";
+    render();
+  }
+
+  checkBtn.addEventListener("click", check);
+  resetBtn.addEventListener("click", reset);
+  reset();
+})();
+</script>
+</body>
+</html>
